@@ -3,31 +3,83 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NMPT 牛马人格测试 2.0 | 职场生存雷达</title>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <title>NMPT 牛马人格测试 | 终极矢量图鉴</title>
     <style>
         * { box-sizing: border-box; }
-        body { font-family: 'PingFang SC', 'Microsoft YaHei', sans-serif; background-color: #121212; color: #e0e0e0; margin: 0; padding: 20px; display: flex; justify-content: center; align-items: center; min-height: 100vh; }
-        .container { background: #1e1e1e; max-width: 650px; width: 100%; border-radius: 16px; padding: 30px; box-shadow: 0 15px 35px rgba(0,0,0,0.8); text-align: center; border: 2px solid #55efc4; }
-        h1 { color: #55efc4; font-size: 32px; margin-bottom: 5px; text-shadow: 0 0 10px rgba(85,239,196,0.3); }
-        .subtitle { color: #a4b0be; font-size: 14px; margin-bottom: 30px; line-height: 1.6; }
+        body { 
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; 
+            background-color: #F4F5F9; 
+            color: #1D1D1F; 
+            margin: 0; 
+            padding: 20px; 
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh; 
+        }
+        .container { 
+            background: #FFFFFF; 
+            max-width: 650px; 
+            width: 100%; 
+            border-radius: 24px; 
+            padding: 40px 30px; 
+            box-shadow: 0 20px 60px rgba(0,0,0,0.04); 
+            text-align: center; 
+            border: 1px solid #EAECEF;
+            position: relative;
+        }
         
-        .btn { display: inline-block; background: #00b894; color: #121212; padding: 14px 35px; border: none; border-radius: 8px; font-size: 18px; font-weight: 900; cursor: pointer; transition: 0.3s; margin-top: 10px; }
-        .btn:hover { background: #55efc4; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(85,239,196,0.4); }
+        h1 { color: #1D1D1F; font-size: 34px; font-weight: 800; margin-bottom: 10px; letter-spacing: -1px; }
+        .subtitle { color: #71717A; font-size: 15px; margin-bottom: 35px; line-height: 1.6; }
         
-        .question-box { display: none; text-align: left; }
-        .q-title { font-size: 20px; font-weight: bold; margin-bottom: 25px; color: #ffeaa7; line-height: 1.5; }
-        .option { display: block; width: 100%; padding: 15px 20px; margin: 12px 0; background: #2f3542; color: #f1f2f6; border: 2px solid #57606f; border-radius: 10px; cursor: pointer; font-size: 16px; transition: 0.2s; text-align: left; }
-        .option:hover { border-color: #ffeaa7; background: #374251; transform: translateX(5px); }
+        /* 按钮与答题区 */
+        .btn { 
+            display: inline-block; background: #18181B; color: #FFFFFF; padding: 16px 40px; border: none; 
+            border-radius: 12px; font-size: 18px; font-weight: 700; cursor: pointer; transition: 0.2s; 
+        }
+        .btn:hover { background: #3F3F46; transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+        .btn-outline { background: #F4F5F9; color: #18181B; margin-top: 20px; }
+        .btn-outline:hover { background: #E4E4E7; }
         
-        .result-box { display: none; }
-        .result-type { font-size: 40px; font-weight: 900; color: #ff7675; margin: 15px 0; letter-spacing: 2px; }
-        .result-desc { text-align: left; background: #2f3542; padding: 20px; border-radius: 10px; font-size: 16px; line-height: 1.8; color: #ced6e0; margin-top: 20px; }
-        .footer-note { margin-top: 30px; font-size: 12px; color: #747d8c; }
-        .progress { color: #00b894; font-weight: bold; margin-bottom: 15px; font-size: 14px; }
+        .question-box { display: none; text-align: left; animation: fadeIn 0.4s ease; }
+        .progress { color: #007AFF; font-weight: 700; margin-bottom: 20px; font-size: 13px; letter-spacing: 1px;}
+        .q-title { font-size: 22px; font-weight: 800; margin-bottom: 30px; color: #18181B; line-height: 1.5; }
+        .option { 
+            display: block; width: 100%; padding: 18px 20px; margin: 12px 0; background: #F4F5F9; 
+            color: #18181B; border: 2px solid transparent; border-radius: 14px; cursor: pointer; 
+            font-size: 16px; font-weight: 600; transition: 0.2s; text-align: left; 
+        }
+        .option:hover { border-color: #007AFF; background: #EBF5FF; transform: translateX(4px); }
         
-        /* 雷达图容器 */
-        .chart-container { position: relative; margin: auto; height: 300px; width: 100%; max-width: 400px; margin-top: 20px; }
+        /* 结果页卡片 */
+        .result-box { display: none; animation: fadeIn 0.6s ease; }
+        .char-card {
+            background: #FFFFFF; border-radius: 20px; padding: 35px 25px; border: 1px solid #EAECEF;
+            position: relative; margin-bottom: 30px; box-shadow: 0 10px 30px rgba(0,0,0,0.03);
+            overflow: hidden;
+        }
+        .card-header { font-size: 13px; color: #71717A; font-weight: 700; letter-spacing: 2px; margin-bottom: 5px; }
+        .result-type { font-size: 42px; font-weight: 900; color: #18181B; margin: 0 0 25px 0; }
+        
+        /* 动态 SVG 容器 */
+        .svg-container {
+            width: 220px; height: 220px; margin: 0 auto 30px auto; position: relative;
+            animation: float 4s infinite ease-in-out;
+        }
+        .svg-container svg { width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 10px 15px rgba(0,0,0,0.08)); }
+
+        /* MBTI 风格评分条 */
+        .card-traits { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+        .trait-item { background: #FAFAFA; padding: 12px 15px; border-radius: 12px; border: 1px solid #F4F4F5; text-align: left;}
+        .trait-label { font-size: 12px; color: #52525B; font-weight: 700; margin-bottom: 8px; display: flex; justify-content: space-between;}
+        .trait-bar-bg { width: 100%; height: 8px; background: #E4E4E7; border-radius: 4px; overflow: hidden; }
+        .trait-bar-fill { height: 100%; width: 0%; transition: width 1s cubic-bezier(0.4, 0, 0.2, 1); }
+
+        .result-desc { text-align: left; font-size: 15px; line-height: 1.8; color: #3F3F46; background: #F4F5F9; padding: 20px; border-radius: 12px;}
+        .card-badge { position: absolute; top: 20px; right: -30px; background: #EF4444; color: white; padding: 5px 30px; font-size: 12px; font-weight: 800; transform: rotate(45deg); }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes float { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     </style>
 </head>
 <body>
@@ -35,178 +87,62 @@
 <div class="container">
     <div id="home">
         <h1>NMPT 牛马人格测试</h1>
-        <div class="subtitle">MBTI只能测出你的伪装，NMPT能测出你的工伤。<br>回答以下15个灵魂拷问，看看你在这片职场丛林里，究竟是个什么品种的赛博牛马。</div>
-        <img src="https://api.iconify.design/fluent-emoji:horse-face.svg" alt="horse" width="100" style="margin:10px 0 20px 0;">
-        <br>
-        <button class="btn" onclick="startTest()">开始破防</button>
-        <div class="footer-note">* 本测试含有大量真实职场致死量场景，心脏病及过于热爱工作者慎入。</div>
+        <div class="subtitle">MBTI只能测出你的伪装，NMPT能测出你的工伤。<br>回答 20 个令人生理不适的问题，生成你的专属高级矢量插画卡片。</div>
+        <button class="btn" onclick="startTest()">开始临床诊断</button>
     </div>
 
     <div id="quiz" class="question-box">
-        <div class="progress" id="progressText">进度: 1 / 15</div>
+        <div class="progress" id="progressText">解析进度: 1 / 20</div>
         <div class="q-title" id="questionText">问题加载中...</div>
         <div id="optionsArea"></div>
     </div>
 
     <div id="result" class="result-box">
-        <h2 style="color: #a4b0be; margin-bottom: 0;">诊断报告：你的职场真实形态是</h2>
-        <div class="result-type" id="resultTitle">【评估中...】</div>
-        
-        <div class="chart-container">
-            <canvas id="radarChart"></canvas>
-        </div>
+        <div class="char-card" id="cardBody">
+            <div class="card-badge">OFFICIAL</div>
+            <div class="card-header">职场图鉴确诊为</div>
+            <div class="result-type" id="resultTitle">【评估中...】</div>
+            
+            <div class="svg-container" id="svgCanvas"></div>
 
+            <div class="card-traits">
+                <div class="trait-item"><div class="trait-label"><span>摸鱼技巧</span><span id="txtMy">0%</span></div><div class="trait-bar-bg"><div class="trait-bar-fill" id="barMy"></div></div></div>
+                <div class="trait-item"><div class="trait-label"><span>甩锅能力</span><span id="txtSg">0%</span></div><div class="trait-bar-bg"><div class="trait-bar-fill" id="barSg"></div></div></div>
+                <div class="trait-item"><div class="trait-label"><span>背锅体质</span><span id="txtBg">0%</span></div><div class="trait-bar-bg"><div class="trait-bar-fill" id="barBg"></div></div></div>
+                <div class="trait-item"><div class="trait-label"><span>抗压阈值</span><span id="txtKy">0%</span></div><div class="trait-bar-bg"><div class="trait-bar-fill" id="barKy"></div></div></div>
+            </div>
+        </div>
         <div class="result-desc" id="resultDesc">解析中...</div>
-        
-        <button class="btn" onclick="location.reload()" style="margin-top:25px; background:#ff4757; color: white;">删除记忆 (重新测试)</button>
-        <div class="footer-note">匹配度 1000% | 不用挣扎了，这就是真实的你。</div>
+        <button class="btn btn-outline" onclick="location.reload()">重新测试</button>
     </div>
 </div>
 
 <script>
-    // 题库定义：每个选项增加特定维度的分数 [摸鱼力, 甩锅力, 背锅力, 抗压能力]
-    // 基础分全为 0，选项加分
+    // --- 题库数据 ---
     const questions = [
-        {
-            title: "1. 同事请全组喝奶茶，发到你这里正好没了，而且明显漏了你，你怎么办？",
-            options: [
-                { text: "A. 发朋友圈阴阳怪气：‘有些人真是有心了，感动~’", scores: { my: 0, sg: 5, bg: 0, ky: 10 } },
-                { text: "B. 假装没看见，自己默默点一杯星巴克，不差这一口。", scores: { my: 10, sg: 0, bg: 0, ky: 15 } },
-                { text: "C. 直接在工位大喊：‘我的呢我的呢？是不是排挤我啊！’", scores: { my: 0, sg: 15, bg: 0, ky: 0 } },
-                { text: "D. 笑着说没事，反手把手里的烂活儿全派给那个同事。", scores: { my: 0, sg: 20, bg: 0, ky: 5 } }
-            ]
-        },
-        {
-            title: "2. 临下班前5分钟，你突然发现了一个可能会导致今晚系统崩溃的严重Bug。",
-            options: [
-                { text: "A. 赶紧装作没看见，光速关电脑提包走人，明天再说。", scores: { my: 20, sg: 5, bg: 0, ky: 0 } },
-                { text: "B. 截图发到群里：‘@前端/后端 这个地方有点问题，你们看一下’，然后下班。", scores: { my: 0, sg: 20, bg: 0, ky: 5 } },
-                { text: "C. 深吸一口气，取消晚上的约会，留下来自己改完。", scores: { my: 0, sg: 0, bg: 20, ky: 5 } },
-                { text: "D. 不仅自己改，还要发个长篇大论的朋友圈展示自己的敬业。", scores: { my: 0, sg: 0, bg: 10, ky: 20 } }
-            ]
-        },
-        {
-            title: "3. 周五半夜11点，老板在几十人的大群里发了一句：‘大家觉得我们目前的痛点在哪里？’",
-            options: [
-                { text: "A. 绝对不回，哪怕此刻我正在群里抢红包。", scores: { my: 15, sg: 0, bg: 0, ky: 10 } },
-                { text: "B. 等两分钟，复制第一个回复同事的回答：‘+1，深有同感’。", scores: { my: 10, sg: 5, bg: 0, ky: 0 } },
-                { text: "C. 立刻敲出一篇500字小作文，通篇‘赋能、抓手、颗粒度’。", scores: { my: 0, sg: 0, bg: 0, ky: 20 } },
-                { text: "D. 在群里回复‘收到，老板说得对’（虽然老板啥也没说）。", scores: { my: 0, sg: 0, bg: 10, ky: 5 } }
-            ]
-        },
-        {
-            title: "4. 跨部门协作时，隔壁组明显把吃力不讨好的“擦屁股”工作推给了你。",
-            options: [
-                { text: "A. 忍气吞声默默做了，想着多一事不如少一事。", scores: { my: 0, sg: 0, bg: 20, ky: 5 } },
-                { text: "B. 拉上自己领导开会，当面把职责边界划分得清清楚楚。", scores: { my: 0, sg: 15, bg: 0, ky: 10 } },
-                { text: "C. 接下来一个月，你这部分的代码/文档全写成只有你能看懂的屎山。", scores: { my: 15, sg: 10, bg: 0, ky: 0 } },
-                { text: "D. 表面答应得很好，然后一直拖，拖到他们自己受不了拿回去做。", scores: { my: 20, sg: 5, bg: 0, ky: 0 } }
-            ]
-        },
-        {
-            title: "5. 公司突然宣布周末必须强制参加“荒野求生”极限团建，而且不调休。",
-            options: [
-                { text: "A. 疯狂去医院挂号开病假条：‘大夫，我必须得个急性肠胃炎。’", scores: { my: 20, sg: 0, bg: 0, ky: 0 } },
-                { text: "B. 在脉脉和知乎上匿名疯狂发帖曝光公司，但周末还是去了。", scores: { my: 0, sg: 0, bg: 10, ky: 15 } },
-                { text: "C. 团建时紧紧贴着老板，疯狂表现自己的领导力。", scores: { my: 0, sg: 0, bg: 0, ky: 20 } },
-                { text: "D. 去就去呗，找个角落全程玩手机，主打一个灵魂出窍。", scores: { my: 15, sg: 0, bg: 0, ky: 10 } }
-            ]
-        },
-        {
-            title: "6. 新来的00后实习生写了一堆乱码，还用傲慢的语气问你‘这怎么跑不通啊？’",
-            options: [
-                { text: "A. 微笑着帮他改好，并温柔地教他正确做法。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },
-                { text: "B. 截图发给他的直属Leader：‘管管你们的人。’", scores: { my: 0, sg: 20, bg: 0, ky: 5 } },
-                { text: "C. 告诉他：‘把电脑重启，清理一下缓存就好了。’（然后溜走）", scores: { my: 15, sg: 10, bg: 0, ky: 0 } },
-                { text: "D. 看着他的眼睛说：‘你先自己查查百度，这培养你的独立思考能力。’", scores: { my: 5, sg: 15, bg: 0, ky: 0 } }
-            ]
-        },
-        {
-            title: "7. 大会上，别的部门领导当众把你熬夜做出来的业绩揽到了他自己头上。",
-            options: [
-                { text: "A. 当场开麦：‘X总，这里的数据好像是我昨晚跑出来的那个版本哦。’", scores: { my: 0, sg: 10, bg: 0, ky: 20 } },
-                { text: "B. 表面微笑鼓掌，暗地里已经开始更新简历了。", scores: { my: 10, sg: 0, bg: 0, ky: 15 } },
-                { text: "C. 算了吧，神仙打架，凡人遭殃，反正工资没少就行。", scores: { my: 5, sg: 0, bg: 15, ky: 5 } },
-                { text: "D. 私下找自己老板哭诉，疯狂给那个部门上眼药。", scores: { my: 0, sg: 20, bg: 0, ky: 0 } }
-            ]
-        },
-        {
-            title: "8. HR发来全员强制填写的匿名问卷：‘你对目前的工作氛围满意吗？’",
-            options: [
-                { text: "A. 职场没有真正的匿名！一律打满分，各种吹捧！", scores: { my: 0, sg: 0, bg: 5, ky: 20 } },
-                { text: "B. 既然匿名，那我就把对老板和部门的不满写个800字小作文！", scores: { my: 0, sg: 15, bg: 0, ky: 5 } },
-                { text: "C. 全选‘中立/一般’，绝不当出头鸟。", scores: { my: 15, sg: 0, bg: 5, ky: 0 } },
-                { text: "D. 假装没看见问卷，一直拖到HR私聊催你。", scores: { my: 20, sg: 0, bg: 0, ky: 0 } }
-            ]
-        },
-        {
-            title: "9. 老板把你叫到办公室，给你画了一个‘年底公司上市分你千万期权’的惊天大饼。",
-            options: [
-                { text: "A. 热血沸腾！接下来半年每天自愿加班到凌晨2点！", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },
-                { text: "B. 表面疯狂点头‘谢谢老板栽培’，出门转头继续摸鱼。", scores: { my: 15, sg: 0, bg: 0, ky: 10 } },
-                { text: "C. 录音存证，并问老板：‘那每个月能先涨两千底薪吗？’", scores: { my: 0, sg: 10, bg: 0, ky: 20 } },
-                { text: "D. 假装感动到流泪，反向给老板画饼：‘我一定帮您把业务做大！’", scores: { my: 0, sg: 15, bg: 0, ky: 15 } }
-            ]
-        },
-        {
-            title: "10. 发现带你的直属领导，其实是个连Excel拉函数都不会的大忽悠。",
-            options: [
-                { text: "A. 鄙视他，越级直接向大老板汇报工作，试图取代他。", scores: { my: 0, sg: 20, bg: 0, ky: 10 } },
-                { text: "B. 太好了！在他手下随便糊弄一下他就信了，摸鱼天堂！", scores: { my: 20, sg: 0, bg: 0, ky: 5 } },
-                { text: "C. 认命了，天天帮他做表、写PPT，当他的隐形手脚。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },
-                { text: "D. 开始收集他无能的证据，留作日后防身的底牌。", scores: { my: 0, sg: 15, bg: 0, ky: 15 } }
-            ]
-        },
-        {
-            title: "11. 客户提出了一个极其无理、甚至违背物理常识的需求（比如要个五彩斑斓的黑）。",
-            options: [
-                { text: "A. 直接硬刚：‘这做不了，你们去找别人吧。’", scores: { my: 0, sg: 15, bg: 0, ky: 15 } },
-                { text: "B. 答应下来，然后丢给手下或外包去做，自己隐身。", scores: { my: 10, sg: 20, bg: 0, ky: 0 } },
-                { text: "C. 疯狂掉头发，熬了三个通宵试图用魔法满足他们。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },
-                { text: "D. 做一个正常的东西，加上极其复杂的专有名词忽悠他们这就是他们要的。", scores: { my: 10, sg: 15, bg: 0, ky: 10 } }
-            ]
-        },
-        {
-            title: "12. 财务以“打车发票金额超标1.5元”为由，打回了你垫付了半个月的3000块钱差旅报销。",
-            options: [
-                { text: "A. 在财务室大闹一场，桌子拍得震天响。", scores: { my: 0, sg: 10, bg: 0, ky: 20 } },
-                { text: "B. 自认倒霉，自己补齐差额重新贴发票走流程。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },
-                { text: "C. 拿去找老板签字特批，让老板去压财务。", scores: { my: 0, sg: 15, bg: 0, ky: 5 } },
-                { text: "D. 气不过，接下来半个月每天去公司茶水间装5瓶依云矿泉水回家回本。", scores: { my: 20, sg: 0, bg: 0, ky: 10 } }
-            ]
-        },
-        {
-            title: "13. 同事因为工作失误，在你旁边的工位上崩溃大哭。",
-            options: [
-                { text: "A. 戴上降噪耳机，默默把自己的显示器转个角度避开视线。", scores: { my: 15, sg: 5, bg: 0, ky: 10 } },
-                { text: "B. 立刻递纸巾，并帮他分担了一部分工作。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },
-                { text: "C. 跑去跟其他同事八卦：‘哎，你知道小王怎么了吗？’", scores: { my: 20, sg: 0, bg: 0, ky: 5 } },
-                { text: "D. 大声说：‘多大点事啊，不至于不至于’，展现老员工的从容。", scores: { my: 0, sg: 10, bg: 0, ky: 15 } }
-            ]
-        },
-        {
-            title: "14. 别的部门发来一个紧急协助请求，说只要你“稍微帮一下，5分钟就搞定”。",
-            options: [
-                { text: "A. 坚决拒绝：‘我这全是P0级项目，排不开期。’", scores: { my: 0, sg: 20, bg: 0, ky: 10 } },
-                { text: "B. 回复‘好的稍等’，然后把消息标为未读，晾他两小时。", scores: { my: 15, sg: 10, bg: 0, ky: 0 } },
-                { text: "C. 信以为真，结果帮着处理了一整个下午，自己的活都没干完。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },
-                { text: "D. 甩出相关文档链接：‘按规范走，自己看文档配置。’", scores: { my: 0, sg: 15, bg: 0, ky: 15 } }
-            ]
-        },
-        {
-            title: "15. 在公司厕所带薪拉屎时，听到隔壁坑位的老板正在打电话讨论裁员名单，好像提到了你的名字。",
-            options: [
-                { text: "A. 吓得憋了回去，回工位后立刻开始写离职交接文档。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },
-                { text: "B. 极其冷静地冲水，回工位打开Boss直聘开始海投。", scores: { my: 0, sg: 0, bg: 0, ky: 20 } },
-                { text: "C. 马上把电脑里公司的重要资料打包备份，并清空所有个人痕迹。", scores: { my: 5, sg: 10, bg: 0, ky: 15 } },
-                { text: "D. 假装不知道，甚至下午去给老板送了杯咖啡刷好感度。", scores: { my: 0, sg: 15, bg: 0, ky: 20 } }
-            ]
-        }
+        { title: "1. 同事请全组喝奶茶，发到你这里正好没了，而且明显漏了你，你怎么办？", options: [{ text: "A. 发朋友圈阴阳怪气：‘有些人真是有心了，感动~’", scores: { my: 0, sg: 5, bg: 0, ky: 10 } },{ text: "B. 假装没看见，自己默默点一杯星巴克，不差这一口。", scores: { my: 10, sg: 0, bg: 0, ky: 15 } },{ text: "C. 直接在工位大喊：‘我的呢我的呢？是不是排挤我啊！’", scores: { my: 0, sg: 15, bg: 0, ky: 0 } },{ text: "D. 笑着说没事，反手把手里的烂活儿全派给那个同事。", scores: { my: 0, sg: 20, bg: 0, ky: 5 } }] },
+        { title: "2. 临下班前5分钟，你突然发现了一个可能会导致今晚系统崩溃的严重Bug。", options: [{ text: "A. 赶紧装作没看见，光速关电脑提包走人，明天再说。", scores: { my: 20, sg: 5, bg: 0, ky: 0 } },{ text: "B. 截图发到群里：‘@前端 这个地方有点问题，你们看下’", scores: { my: 0, sg: 20, bg: 0, ky: 5 } },{ text: "C. 深吸一口气，取消晚上的约会，留下来自己改完。", scores: { my: 0, sg: 0, bg: 20, ky: 5 } },{ text: "D. 不仅自己改，还要发个长篇大论的朋友圈展示敬业。", scores: { my: 0, sg: 0, bg: 10, ky: 20 } }] },
+        { title: "3. 周五半夜11点，老板在大群发：‘大家觉得我们目前的痛点在哪里？’", options: [{ text: "A. 绝对不回，哪怕此刻我正在群里抢红包。", scores: { my: 15, sg: 0, bg: 0, ky: 10 } },{ text: "B. 等两分钟，复制第一个回复同事的回答：‘+1，深有同感’", scores: { my: 10, sg: 5, bg: 0, ky: 0 } },{ text: "C. 立刻敲出一篇500字小作文，通篇‘赋能、抓手、颗粒度’", scores: { my: 0, sg: 0, bg: 0, ky: 20 } },{ text: "D. 在群里回复‘收到，老板说得对’（虽然老板啥也没说）。", scores: { my: 0, sg: 0, bg: 10, ky: 5 } }] },
+        { title: "4. 跨部门协作时，隔壁组明显把吃力不讨好的“擦屁股”工作推给了你。", options: [{ text: "A. 忍气吞声默默做了，想着多一事不如少一事。", scores: { my: 0, sg: 0, bg: 20, ky: 5 } },{ text: "B. 拉上自己领导开会，当面把职责边界划分得清清楚楚。", scores: { my: 0, sg: 15, bg: 0, ky: 10 } },{ text: "C. 接下来一个月，你这部分的代码/文档全写成屎山。", scores: { my: 15, sg: 10, bg: 0, ky: 0 } },{ text: "D. 表面答应得很好，然后一直拖，拖到他们自己拿回去做。", scores: { my: 20, sg: 5, bg: 0, ky: 0 } }] },
+        { title: "5. 公司突然宣布周末强制参加“荒野求生”极限团建，而且不调休。", options: [{ text: "A. 疯狂去医院挂号：‘大夫，我必须得个急性肠胃炎。’", scores: { my: 20, sg: 0, bg: 0, ky: 0 } },{ text: "B. 匿名疯狂发帖曝光公司，但周末还是老老实实去了。", scores: { my: 0, sg: 0, bg: 10, ky: 15 } },{ text: "C. 团建时紧紧贴着老板，疯狂表现自己的领导力。", scores: { my: 0, sg: 0, bg: 0, ky: 20 } },{ text: "D. 去就去呗，找个角落全程玩手机，主打一个灵魂出窍。", scores: { my: 15, sg: 0, bg: 0, ky: 10 } }] },
+        { title: "6. 新来的00后实习生写了一堆乱码，用傲慢的语气问‘这怎么跑不通？’", options: [{ text: "A. 微笑着帮他改好，并温柔地教他正确做法。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },{ text: "B. 截图发给他的直属Leader：‘管管你们的人。’", scores: { my: 0, sg: 20, bg: 0, ky: 5 } },{ text: "C. 告诉他：‘把电脑重启就好了。’（然后溜走）", scores: { my: 15, sg: 10, bg: 0, ky: 0 } },{ text: "D. 看着他的眼睛：‘你先自己查查百度，培养独立思考。’", scores: { my: 5, sg: 15, bg: 0, ky: 0 } }] },
+        { title: "7. 大会上，别的部门领导当众把你熬夜做出来的业绩揽到了他自己头上。", options: [{ text: "A. 当场开麦：‘X总，这里的数据是我昨晚跑出来的哦。’", scores: { my: 0, sg: 10, bg: 0, ky: 20 } },{ text: "B. 表面微笑鼓掌，暗地里已经开始更新简历了。", scores: { my: 10, sg: 0, bg: 0, ky: 15 } },{ text: "C. 算了吧，神仙打架，凡人遭殃，反正工资没少就行。", scores: { my: 5, sg: 0, bg: 15, ky: 5 } },{ text: "D. 私下找自己老板哭诉，疯狂给那个部门上眼药。", scores: { my: 0, sg: 20, bg: 0, ky: 0 } }] },
+        { title: "8. HR发来全员强制填写的匿名问卷：‘你对目前的工作氛围满意吗？’", options: [{ text: "A. 职场没有真正的匿名！一律打满分，各种吹捧！", scores: { my: 0, sg: 0, bg: 5, ky: 20 } },{ text: "B. 既然匿名，那我就把不满写个800字小作文！", scores: { my: 0, sg: 15, bg: 0, ky: 5 } },{ text: "C. 全选‘中立/一般’，绝不当出头鸟。", scores: { my: 15, sg: 0, bg: 5, ky: 0 } },{ text: "D. 假装没看见问卷，一直拖到HR私聊催你。", scores: { my: 20, sg: 0, bg: 0, ky: 0 } }] },
+        { title: "9. 老板给你画了一个‘年底公司上市分你千万期权’的惊天大饼。", options: [{ text: "A. 热血沸腾！接下来半年每天自愿加班到凌晨2点！", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },{ text: "B. 表面疯狂点头，出门转头继续摸鱼。", scores: { my: 15, sg: 0, bg: 0, ky: 10 } },{ text: "C. 录音存证，并问：‘那每个月能先涨两千底薪吗？’", scores: { my: 0, sg: 10, bg: 0, ky: 20 } },{ text: "D. 反向给老板画饼：‘我一定帮您把业务做大！’", scores: { my: 0, sg: 15, bg: 0, ky: 15 } }] },
+        { title: "10. 你的电脑突然蓝屏死机，且你有一份写了3天没保存的核心PPT。", options: [{ text: "A. 瞬间落泪，在工位上上演孟姜女哭长城，精神崩溃。", scores: { my: 0, sg: 0, bg: 20, ky: -5 } },{ text: "B. 狂喜！借口电脑坏了，立刻申请下午去数码城修电脑。", scores: { my: 20, sg: 0, bg: 0, ky: 10 } },{ text: "C. 面无表情地重启，深吸一口气重新开始，这都是命。", scores: { my: 0, sg: 0, bg: 10, ky: 20 } },{ text: "D. 大喊一声“谁踢我插排了！”，把锅甩给无辜的保洁阿姨。", scores: { my: 0, sg: 20, bg: 0, ky: 0 } }] },
+        { title: "11. 客户提出了一个极其无理的要求（比如要个五彩斑斓的黑）。", options: [{ text: "A. 直接硬刚：‘这做不了，你们去找别人吧。’", scores: { my: 0, sg: 15, bg: 0, ky: 15 } },{ text: "B. 答应下来，然后丢给手下或外包去做，自己隐身。", scores: { my: 10, sg: 20, bg: 0, ky: 0 } },{ text: "C. 疯狂掉头发，熬了三个通宵试图用魔法满足他们。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },{ text: "D. 做个正常的东西，加上极其复杂的专有名词忽悠他们。", scores: { my: 10, sg: 15, bg: 0, ky: 10 } }] },
+        { title: "12. 老板在群里发了一个拼多多砍一刀链接，并艾特全员。", options: [{ text: "A. 光速点击，甚至发动七大姑八大姨帮老板砍成功。", scores: { my: 0, sg: 0, bg: 20, ky: 5 } },{ text: "B. 只发个“砍了”的表情包，其实根本没点进去。", scores: { my: 10, sg: 15, bg: 0, ky: 0 } },{ text: "C. 假装没看见，第二天说“不好意思老板，我微信被封号了”。", scores: { my: 15, sg: 10, bg: 0, ky: 10 } },{ text: "D. 胆大包天，反手发一个自己的链接：“老板互砍啊！”", scores: { my: 0, sg: 5, bg: 0, ky: 20 } }] },
+        { title: "13. 公司年会要求部门出节目，领导强行抽签抽到了你。", options: [{ text: "A. 立刻装病，或者找个毫无破绽的借口出差躲避。", scores: { my: 15, sg: 15, bg: 0, ky: 0 } },{ text: "B. 花钱在网上雇个戴面具的替身上去跳舞。", scores: { my: 5, sg: 20, bg: 0, ky: 10 } },{ text: "C. 上去表演一套广播体操，只要我不尴尬，尴尬的就是老板。", scores: { my: 0, sg: 0, bg: 0, ky: 20 } },{ text: "D. 认命熬夜排练，最后累到发烧依然带病上场。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } }] },
+        { title: "14. 别的部门发来紧急协助请求，说只要“稍微帮一下，5分钟就搞定”。", options: [{ text: "A. 坚决拒绝：‘我这全是P0级项目，排不开期。’", scores: { my: 0, sg: 20, bg: 0, ky: 10 } },{ text: "B. 回复‘好的稍等’，把消息标未读，晾他两小时。", scores: { my: 15, sg: 10, bg: 0, ky: 0 } },{ text: "C. 信以为真，结果帮着处理了一下午，自己的活没干完。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },{ text: "D. 甩出文档链接：‘按规范走，自己看文档配置。’", scores: { my: 0, sg: 15, bg: 0, ky: 15 } }] },
+        { title: "15. 某位同事非常喜欢把“底层逻辑、赋能”挂在嘴边，但不干活。", options: [{ text: "A. 觉得他好厉害，默默记在小本本上学习黑话。", scores: { my: 0, sg: 0, bg: 15, ky: 0 } },{ text: "B. 用更离谱的词打败他：“你的颗粒度不够丝滑”。", scores: { my: 5, sg: 15, bg: 0, ky: 15 } },{ text: "C. 每次他说话，你就在下面开小差或者掐大腿憋笑。", scores: { my: 15, sg: 0, bg: 0, ky: 10 } },{ text: "D. 在大会上打断他：“说人话行吗？到底要我干啥？”", scores: { my: 0, sg: 10, bg: 0, ky: 20 } }] },
+        { title: "16. 大年三十下午3点，客户突然发来几十条长语音。", options: [{ text: "A. 赶紧转文字，立刻加班处理，年夜饭就着泡面吃。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },{ text: "B. 开启飞行模式，假装自己在深山老林没有信号。", scores: { my: 20, sg: 10, bg: 0, ky: 0 } },{ text: "C. 回复：“您好，我现在把项目紧急交接给老王。”", scores: { my: 0, sg: 20, bg: 0, ky: 5 } },{ text: "D. 平静回复“新年快乐，初八见”，然后决绝关机。", scores: { my: 5, sg: 0, bg: 0, ky: 20 } }] },
+        { title: "17. 同事因为工作失误，在你旁边的工位上崩溃大哭。", options: [{ text: "A. 戴上降噪耳机，默默把显示器转个角度避开视线。", scores: { my: 15, sg: 5, bg: 0, ky: 10 } },{ text: "B. 立刻递纸巾，并帮他分担了一部分要命的工作。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },{ text: "C. 跑去跟其他同事八卦：‘哎，你知道小王怎么了吗？’", scores: { my: 20, sg: 0, bg: 0, ky: 5 } },{ text: "D. 大声说：‘多大点事啊，不至于不至于’。", scores: { my: 0, sg: 10, bg: 0, ky: 15 } }] },
+        { title: "18. 带薪拉屎时，听到老板电话讨论裁员名单提到了你的名字。", options: [{ text: "A. 吓得憋了回去，回工位立刻开始写离职交接文档。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },{ text: "B. 极其冷静地冲水，回工位打开Boss直聘开始海投。", scores: { my: 0, sg: 0, bg: 0, ky: 20 } },{ text: "C. 马上把电脑重要资料备份，清空所有个人痕迹。", scores: { my: 5, sg: 10, bg: 0, ky: 15 } },{ text: "D. 假装不知道，甚至下午去给老板送杯咖啡刷好感。", scores: { my: 10, sg: 10, bg: 0, ky: 10 } }] },
+        { title: "19. 发现直属领导是个连Excel都不会的大忽悠。", options: [{ text: "A. 鄙视他，越级直接向大老板汇报，试图取代他。", scores: { my: 0, sg: 20, bg: 0, ky: 10 } },{ text: "B. 这里是摸鱼天堂！随便糊弄一下他就信了。", scores: { my: 20, sg: 0, bg: 0, ky: 5 } },{ text: "C. 认命了，天天帮他做表、当他的隐形手脚。", scores: { my: 0, sg: 0, bg: 20, ky: 0 } },{ text: "D. 开始收集他无能的证据，留作防身的底牌。", scores: { my: 0, sg: 15, bg: 0, ky: 15 } }] },
+        { title: "20. 发工资日，发现绩效无故被扣了500块。", options: [{ text: "A. 毫无波澜，毕竟我这半个月都在拉屎，稳赚不赔。", scores: { my: 20, sg: 0, bg: 0, ky: 10 } },{ text: "B. 瞬间破防！在群里痛骂，誓言明天绝不多干活。", scores: { my: 0, sg: 0, bg: 15, ky: 0 } },{ text: "C. 直接冲进老板办公室要个说法，大不了同归于尽。", scores: { my: 0, sg: 10, bg: 0, ky: 20 } },{ text: "D. 觉得肯定是某某给我打低分，开始疯狂针对他。", scores: { my: 0, sg: 20, bg: 0, ky: 5 } }] }
     ];
 
-    let currentQ = 0;
-    // 初始维度分数
-    let scores = { my: 0, sg: 0, bg: 0, ky: 0 }; 
+    let currentQ = 0, scores = { my: 0, sg: 0, bg: 0, ky: 0 }; 
 
     function startTest() {
         document.getElementById('home').style.display = 'none';
@@ -215,125 +151,174 @@
     }
 
     function renderQuestion() {
-        if (currentQ >= questions.length) {
-            calculateResult();
-            return;
-        }
-        
+        if (currentQ >= questions.length) { calculateResult(); return; }
         const q = questions[currentQ];
-        document.getElementById('progressText').innerText = `精神拷问进度: ${currentQ + 1} / ${questions.length}`;
+        document.getElementById('progressText').innerText = `病理切片进度: ${currentQ + 1} / ${questions.length}`;
         document.getElementById('questionText').innerText = q.title;
-        
         const optionsArea = document.getElementById('optionsArea');
         optionsArea.innerHTML = '';
-        
         q.options.forEach(opt => {
-            const btn = document.createElement('button');
-            btn.className = 'option';
-            btn.innerText = opt.text;
+            const btn = document.createElement('button'); btn.className = 'option'; btn.innerText = opt.text;
             btn.onclick = () => {
-                // 累加分数
-                scores.my += opt.scores.my;
-                scores.sg += opt.scores.sg;
-                scores.bg += opt.scores.bg;
-                scores.ky += opt.scores.ky;
-                
-                currentQ++;
-                renderQuestion();
+                scores.my += opt.scores.my; scores.sg += opt.scores.sg; scores.bg += opt.scores.bg; scores.ky += opt.scores.ky;
+                currentQ++; renderQuestion();
             };
             optionsArea.appendChild(btn);
         });
     }
 
+    // --- 动态 SVG 渲染引擎 ---
+    function generateSVG(config) {
+        const { theme, face, hair, prop, bgShape } = config;
+        
+        // 核心扁平化组件定义 (使用纯代码构建矢量路径)
+        const defs = `
+            <defs>
+                <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="${theme}" stop-opacity="0.1" />
+                    <stop offset="100%" stop-color="${theme}" stop-opacity="0.3" />
+                </linearGradient>
+                <filter id="shadow"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-opacity="0.1"/></filter>
+            </defs>
+        `;
+
+        // 不同的背景几何图案
+        const backgrounds = {
+            'blob': `<path d="M160,50 C190,80 180,140 150,170 C110,210 50,180 30,140 C10,100 40,40 80,20 C120,0 130,20 160,50 Z" fill="url(#bgGrad)"/>`,
+            'rect': `<rect x="20" y="20" width="160" height="160" rx="30" fill="url(#bgGrad)" transform="rotate(10 100 100)"/>`,
+            'circle': `<circle cx="100" cy="100" r="85" fill="url(#bgGrad)"/>`,
+            'tri': `<polygon points="100,10 190,170 10,170" fill="url(#bgGrad)"/>`
+        };
+
+        // 人物身体与皮肤
+        const body = `
+            <path d="M 40 200 C 40 130, 160 130, 160 200 Z" fill="${theme}" filter="url(#shadow)"/>
+            <path d="M 80 150 L 100 170 L 120 150 Z" fill="#FFF" opacity="0.8"/>
+            <rect x="65" y="60" width="70" height="80" rx="35" fill="#FFDFC4" filter="url(#shadow)"/>
+            <path d="M 85 130 L 85 155 L 115 155 L 115 130 Z" fill="#E5C5A8" /> `;
+
+        // 面部表情组件
+        const faces = {
+            'smug': `<path d="M 75 95 Q 82 90 90 95" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 110 95 Q 117 90 125 95" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="82" cy="100" r="3" fill="#3F3F46"/><circle cx="117" cy="100" r="3" fill="#3F3F46"/>
+                <path d="M 85 120 Q 100 130 115 115" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>`,
+            'tired': `<circle cx="80" cy="100" r="4" fill="#3F3F46"/><circle cx="120" cy="100" r="4" fill="#3F3F46"/>
+                <path d="M 70 110 Q 80 115 90 110" fill="none" stroke="#B4A49A" stroke-width="2"/> <path d="M 110 110 Q 120 115 130 110" fill="none" stroke="#B4A49A" stroke-width="2"/>
+                <path d="M 90 125 L 110 125" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>`,
+            'zen': `<path d="M 75 100 Q 85 105 95 100" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 105 100 Q 115 105 125 100" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 95 120 Q 100 125 105 120" fill="none" stroke="#3F3F46" stroke-width="2" stroke-linecap="round"/>`,
+            'fierce': `<path d="M 70 90 L 90 98" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 130 90 L 110 98" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>
+                <circle cx="82" cy="102" r="3" fill="#3F3F46"/><circle cx="118" cy="102" r="3" fill="#3F3F46"/>
+                <path d="M 85 125 L 115 120" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>`,
+            'cry': `<path d="M 75 95 L 90 100" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 125 95 L 110 100" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 82 105 Q 82 115 85 120" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/> <path d="M 118 105 Q 118 115 115 120" fill="none" stroke="#60A5FA" stroke-width="4" stroke-linecap="round"/>
+                <path d="M 90 125 Q 100 115 110 125" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>`,
+            'dizzy': `<path d="M 75 95 L 85 105 M 85 95 L 75 105" fill="none" stroke="#3F3F46" stroke-width="2"/>
+                <path d="M 115 95 L 125 105 M 125 95 L 115 105" fill="none" stroke="#3F3F46" stroke-width="2"/>
+                <circle cx="100" cy="125" r="6" fill="none" stroke="#3F3F46" stroke-width="3"/>`,
+            'cyborg': `<rect x="70" y="85" width="25" height="25" rx="5" fill="#18181B"/>
+                <circle cx="82" cy="97" r="4" fill="#EF4444"/>
+                <path d="M 110 95 L 125 95" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>
+                <path d="M 85 125 L 115 125" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>`,
+            'cool': `<rect x="65" y="90" width="30" height="15" rx="4" fill="#18181B"/>
+                <rect x="105" y="90" width="30" height="15" rx="4" fill="#18181B"/>
+                <path d="M 95 95 L 105 95" stroke="#18181B" stroke-width="3"/>
+                <path d="M 90 120 Q 100 125 110 120" fill="none" stroke="#3F3F46" stroke-width="3" stroke-linecap="round"/>`
+        };
+
+        // 发型组件
+        const hairs = {
+            'wavy': `<path d="M 55 70 C 55 30, 145 30, 145 70 C 150 90, 135 120, 135 120 L 125 80 L 100 50 L 75 80 L 65 120 Z" fill="#3F3F46"/>`,
+            'messy': `<path d="M 55 80 L 60 50 L 80 30 L 100 45 L 120 30 L 140 50 L 145 80 L 130 65 L 100 70 L 70 65 Z" fill="#27272A"/>`,
+            'bun': `<circle cx="100" cy="30" r="20" fill="#18181B"/><path d="M 60 70 C 60 40, 140 40, 140 70 Z" fill="#18181B"/>`,
+            'spiky': `<polygon points="55,80 70,40 85,60 100,20 115,60 130,40 145,80 100,60" fill="#047857"/>`,
+            'fluffy': `<path d="M 60 80 Q 50 50 80 40 Q 100 20 120 40 Q 150 50 140 80 Q 120 60 100 65 Q 80 60 60 80 Z" fill="#BE185D"/>`,
+            'beanie': `<path d="M 60 75 C 60 20, 140 20, 140 75 Z" fill="#3B82F6"/><circle cx="100" cy="25" r="10" fill="#93C5FD"/>`,
+            'slick': `<path d="M 60 70 C 60 30, 140 30, 140 70 C 130 50, 70 50, 60 70 Z" fill="#1E3A8A"/>`
+        };
+
+        // 专属道具 (右下角大图标)
+        const props = {
+            'fish': `<path d="M140,160 Q160,140 180,160 Q160,180 140,160 Z" fill="#06B6D4"/><circle cx="170" cy="160" r="2" fill="#FFF"/>`,
+            'coffee': `<rect x="145" y="145" width="25" height="35" rx="3" fill="#FFF" stroke="#3F3F46" stroke-width="2"/><path d="M170,155 C180,155 180,170 170,170" fill="none" stroke="#3F3F46" stroke-width="2"/>`,
+            'lotus': `<path d="M160,170 Q150,140 160,130 Q170,140 160,170 Z M160,170 Q140,150 145,140 Q155,145 160,170 Z M160,170 Q180,150 175,140 Q165,145 160,170 Z" fill="#D946EF"/>`,
+            'shield': `<path d="M140,140 L180,140 L180,160 Q160,190 140,160 Z" fill="#F59E0B" stroke="#B45309" stroke-width="3"/>`,
+            'heart': `<path d="M160,150 A10,10 0 0,0 140,150 Q140,165 160,180 Q180,165 180,150 A10,10 0 0,0 160,150 Z" fill="#EF4444"/><path d="M145,145 L175,175 M175,145 L145,175" stroke="#FFF" stroke-width="3"/>`, // 破碎的心
+            'gear': `<circle cx="160" cy="160" r="15" fill="none" stroke="#52525B" stroke-width="6" stroke-dasharray="8 4"/>`,
+            'rocket': `<path d="M140,180 L155,150 L165,150 L180,180 L160,170 Z" fill="#3B82F6"/><path d="M150,150 Q160,120 170,150 Z" fill="#EF4444"/>`,
+            'fire': `<path d="M160,130 Q140,160 150,180 Q160,170 170,180 Q180,160 160,130 Z" fill="#EF4444"/><path d="M160,150 Q155,165 160,175 Q165,165 160,150 Z" fill="#FBBF24"/>`
+        };
+
+        // 组合并返回最终的 SVG 字符串
+        return `
+            <svg viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+                ${defs}
+                ${backgrounds[bgShape] || backgrounds['circle']}
+                ${body}
+                ${hairs[hair] || hairs['wavy']}
+                ${faces[face] || faces['zen']}
+                ${props[prop] || ''}
+            </svg>
+        `;
+    }
+
+    // --- 判定与渲染 ---
     function calculateResult() {
         document.getElementById('quiz').style.display = 'none';
         document.getElementById('result').style.display = 'block';
         
-        // 分数标准化 (最高分大概在 250-300 左右，映射到 0-100 用于雷达图)
-        const maxScore = 20 * 15; // 理论极值，实际上达不到
-        // 为了图表好看，用当前维度除以总题数*最大选项分，放大一下
-        const normalize = (val) => Math.min(100, Math.round((val / (15 * 15)) * 100) + 15); // +15保底分，让图形好看点
+        const dimMap = { 'my': scores.my, 'sg': scores.sg, 'bg': scores.bg, 'ky': scores.ky };
+        const sortedDims = Object.keys(dimMap).sort((a, b) => dimMap[b] - dimMap[a]);
+        const primary = sortedDims[0], secondary = sortedDims[1];
 
-        const finalMy = normalize(scores.my);
-        const finalSg = normalize(scores.sg);
-        const finalBg = normalize(scores.bg);
-        const finalKy = normalize(scores.ky);
+        // 12 种人格配置：绑定特定的矢量组件与颜色
+        const db = {
+            'my-sg': { t: "【赛博泥鳅】", th: "#06B6D4", f: "smug", h: "wavy", p: "fish", bg: "blob", d: "滑得就像抹了油。只要老板不盯，你就是无情的带薪休假机器。出事了跑得快，锅飞得远。" },
+            'my-bg': { t: "【薛定谔的摸鱼王】", th: "#71717A", f: "tired", h: "messy", p: "coffee", bg: "rect", d: "表面唯唯诺诺，实际全在划水。你用最卑微的姿态，熬着最晚的夜，摸了最野的鱼。" },
+            'my-ky': { t: "【泰山崩而带薪拉屎】", th: "#A855F7", f: "zen", h: "bun", p: "lotus", bg: "circle", d: "极品职场禅修大师。外面系统崩溃，你依然在厕所参悟宇宙真理。内心毫无波澜。" },
+            'sg-my': { t: "【太极宗师】", th: "#D97706", f: "smug", h: "bun", p: "lotus", bg: "circle", d: "完美掌握太极推手，所有活儿都被四两拨千斤弹飞。每天最大的工作量，是巧妙地拒绝工作。" },
+            'sg-bg': { t: "【自适应背锅侠】", th: "#10B981", f: "dizzy", h: "spiky", p: "shield", bg: "tri", d: "经常被甩锅，但绝不让锅烂在手里。总能在绝境中找到下个替罪羊，这口锅只是走个过场。" },
+            'sg-ky': { t: "【反PUA装甲车】", th: "#F59E0B", f: "fierce", h: "slick", p: "shield", bg: "rect", d: "老板试图PUA，结果被你反向洗脑。心理素质强悍，只要你不心虚，心虚的就是别人。" },
+            'bg-my': { t: "【纯爱战神冤种】", th: "#F43F5E", f: "cry", h: "fluffy", p: "heart", bg: "blob", d: "职场活菩萨。活干得最多，锅背得最沉，别人一哭你就心软，建议把“快跑”刻在脑门上。" },
+            'bg-sg': { t: "【又菜又爱玩】", th: "#EAB308", f: "dizzy", h: "messy", p: "gear", bg: "tri", d: "想学别人摸鱼，一干坏事就被抓包，含泪干完所有的活。有着渣男的心，却长了老实人的命。" },
+            'bg-ky': { t: "【钛合金打工人】", th: "#18181B", f: "cyborg", h: "slick", p: "gear", bg: "rect", d: "承受了常人无法想象的压力，但你竟然没疯！你把吃苦当修行，打不死的赛博滚刀肉。" },
+            'ky-my': { t: "【情绪稳定废物】", th: "#3B82F6", f: "tired", h: "beanie", p: "coffee", bg: "blob", d: "抗压是因为不在乎。KPI黄了？哦。被开除了？哦，赔N+1吗？毫无感情的职场僵尸。" },
+            'ky-sg': { t: "【铁壁阿童木】", th: "#2563EB", f: "cool", h: "slick", p: "rocket", bg: "circle", d: "真正的无懈可击。出了离谱篓子也不慌，三秒内撇得干干净净。冷酷高效的生存机器。" },
+            'ky-bg': { t: "【抖M型战斗机】", th: "#EF4444", f: "fierce", h: "spiky", p: "fire", bg: "tri", d: "压力越大你越兴奋。别人觉得是折磨，你觉得是刺激。对工作爱得病态，全公司怕你猝死。" }
+        };
 
-        // 评判主要人格
-        let resultTitle = "";
-        let resultDesc = "";
-        
-        // 找最高分维度
-        const maxTrait = Math.max(scores.my, scores.sg, scores.bg, scores.ky);
-        
-        if (maxTrait === scores.my) {
-            resultTitle = "【职场隐形刺客】";
-            resultDesc = "你的摸鱼功力已入化境。只要老板不盯，你就是一台没有感情的带薪休假机器。你深知打工的真谛是按时下班，任何试图让你卷的行为都会被你太极推手化解。";
-        } else if (maxTrait === scores.sg) {
-            resultTitle = "【特级不沾锅厨神】";
-            resultDesc = "太滑了，你实在太滑了！出事了你是第一个摘干净的，功劳你是第一个凑上去的。你在职场主修的是《甩锅动力学》和《推拉心理学》，简直是天生的生存专家。";
-        } else if (maxTrait === scores.bg) {
-            resultTitle = "【感动中国十大天选神牛】";
-            resultDesc = "老天爷，你简直就是菩萨下凡。活你干得最多，锅你背得最沉，别人一哭你就心软，老板一画饼你就咽。建议立刻把离职两个字刻在脑门上，放过自己吧！";
-        } else {
-            resultTitle = "【金刚不坏钛合金打工人】";
-            resultDesc = "你的抗压能力强得可怕。无论发生多大离谱的事情，你的内心毫无波澜甚至有点想笑。你不是牛马，你简直是看透了牛马本质的上帝，主打一个冷眼看世界。";
-        }
+        const res = db[`${primary}-${secondary}`] || db['bg-ky'];
 
-        document.getElementById('resultTitle').innerText = resultTitle;
-        document.getElementById('resultDesc').innerText = resultDesc;
+        // 更新文案
+        document.getElementById('resultTitle').innerText = res.t;
+        document.getElementById('resultTitle').style.color = res.th;
+        document.getElementById('resultDesc').innerHTML = `<strong>确诊病理分析：</strong><br>${res.d}`;
+        document.querySelector('.card-badge').style.background = res.th;
 
-        // 渲染雷达图
-        renderChart(finalMy, finalSg, finalBg, finalKy);
-    }
+        // 渲染纯代码构成的矢量插画
+        document.getElementById('svgCanvas').innerHTML = generateSVG({
+            theme: res.th, face: res.f, hair: res.h, prop: res.p, bgShape: res.bg
+        });
 
-    function renderChart(my, sg, bg, ky) {
-        const ctx = document.getElementById('radarChart').getContext('2d');
-        new Chart(ctx, {
-            type: 'radar',
-            data: {
-                labels: ['摸鱼力', '甩锅力', '背锅力', '抗压能力'],
-                datasets: [{
-                    label: '牛马属性值',
-                    data: [my, sg, bg, ky],
-                    backgroundColor: 'rgba(85, 239, 196, 0.3)', // 荧光绿半透明
-                    borderColor: '#55efc4',
-                    borderWidth: 2,
-                    pointBackgroundColor: '#00b894',
-                    pointBorderColor: '#fff',
-                    pointHoverBackgroundColor: '#fff',
-                    pointHoverBorderColor: '#00b894'
-                }]
-            },
-            options: {
-                responsive: true,
-                maintainAspectRatio: false,
-                scales: {
-                    r: {
-                        angleLines: { color: 'rgba(255, 255, 255, 0.2)' },
-                        grid: { color: 'rgba(255, 255, 255, 0.2)' },
-                        pointLabels: { 
-                            color: '#ffeaa7', 
-                            font: { size: 14, family: 'PingFang SC', weight: 'bold' } 
-                        },
-                        ticks: { 
-                            display: false, // 隐藏刻度数字
-                            min: 0,
-                            max: 100 
-                        }
-                    }
-                },
-                plugins: {
-                    legend: { display: false },
-                    tooltip: {
-                        callbacks: {
-                            label: function(context) {
-                                return context.label + ': ' + context.raw + ' 分 (满分100)';
-                            }
-                        }
-                    }
-                }
-            }
+        // 渲染动画条 (0-100 标准化)
+        const norm = (v) => Math.min(100, Math.max(5, Math.round((v / 250) * 100) + 15));
+        ['My', 'Sg', 'Bg', 'Ky'].forEach(dim => {
+            const val = norm(scores[dim.toLowerCase()]);
+            const bar = document.getElementById(`bar${dim}`);
+            bar.style.width = val + '%';
+            bar.style.backgroundColor = res.th;
+            document.getElementById(`txt${dim}`).innerText = val;
+            
+            // 简单的数字增长动画
+            let curr = 0;
+            const timer = setInterval(() => {
+                if(curr >= val) clearInterval(timer);
+                else document.getElementById(`txt${dim}`).innerText = ++curr;
+            }, 10);
         });
     }
 </script>
